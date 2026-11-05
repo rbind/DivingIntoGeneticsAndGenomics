@@ -35,6 +35,8 @@ caption = ""
 
 +++
 
+![Multiomics integration, minus the hype: Ming Tang speaking at Biomarkers, CDx & Precision Medicine US 2026, San Diego](/img/oxford_talk.jpeg)
+
 Industry presentation in the Multi-Omics, Spatial & Data programme at [Oxford Global's Biomarkers, CDx & Precision Medicine US 2026](https://oxfordglobal.com/precision-medicine/events/biomarkers-precision-medicine-us/agenda?programme=SpatialWcUS26&day=1&tracks=1.4%2C1.3) in San Diego. The talk covers what the major multiomics integration methods (fusion approaches, matrix factorization, deep learning) actually deliver, and the pitfalls that trip people up: batch effects, mismatched scales, missing modalities, and patterns that look real but aren't.
 
 I gave an earlier version of this talk for the [SAPA Data Science Community](/talk/2026-sapa-multiomics-integration-webinar/) in June 2026. For a hands-on walkthrough of one of these methods, see my post on [multi-omics integration with MOFA2](/post/multiomics-mofa2/).
