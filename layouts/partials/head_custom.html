@@ -1,3 +1,88 @@
 <!-- Custom SEO enhancements -->
 {{ partial "seo_meta.html" . }}
 {{ partial "structured_data.html" . }}
+
+{{/* Google Analytics 4 with Consent Mode. Renders nothing while params.ga4_id is empty.
+       EEA, UK and Swiss visitors (Google's IP-based region) start with analytics_storage denied.
+       A small banner asks visitors whose browser time zone starts with "Europe/"; the answer is
+       kept in localStorage and re-applied on every page before the GA4 config runs.
+       Ads storage stays denied everywhere: the site runs no ads. */}}
+{{ with .Site.Params.ga4_id }}
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU',
+             'MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH',
+             'AX','GF','GP','MQ','RE','YT','MF']
+  });
+  gtag('consent', 'default', {
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+    analytics_storage: 'granted'
+  });
+  (function () {
+    var KEY = 'chatomics-analytics-consent';
+    var saved = null;
+    try { saved = window.localStorage.getItem(KEY); } catch (e) {}
+    if (saved === 'granted' || saved === 'denied') {
+      gtag('consent', 'update', { analytics_storage: saved });
+      return;
+    }
+    var tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    if (tz.indexOf('Europe/') !== 0) return;
+    function showBanner() {
+      var box = document.createElement('div');
+      box.id = 'analytics-consent';
+      box.setAttribute('role', 'region');
+      box.setAttribute('aria-label', 'Analytics cookies');
+      box.innerHTML = '<p>This site uses Google Analytics cookies to count visits. Is that OK?</p>' +
+        '<button type="button" data-consent="granted">Allow</button> ' +
+        '<button type="button" data-consent="denied">Decline</button>';
+      box.addEventListener('click', function (ev) {
+        var choice = ev.target && ev.target.getAttribute ? ev.target.getAttribute('data-consent') : null;
+        if (choice !== 'granted' && choice !== 'denied') return;
+        try { window.localStorage.setItem(KEY, choice); } catch (e) {}
+        gtag('consent', 'update', { analytics_storage: choice });
+        box.parentNode.removeChild(box);
+      });
+      document.body.appendChild(box);
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', showBanner);
+    } else {
+      showBanner();
+    }
+  })();
+  gtag('js', new Date());
+  gtag('config', '{{ . }}');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ . }}"></script>
+<style>
+  #analytics-consent { position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 2000;
+    max-width: 30rem; margin: 0 auto; padding: .75rem 1rem; background: #fff; color: #333;
+    border: 1px solid #ccc; border-radius: 6px; box-shadow: 0 2px 10px rgba(0,0,0,.15); font-size: .9rem; }
+  #analytics-consent p { margin: 0 0 .5rem; }
+  #analytics-consent button { padding: .3rem 1rem; margin-right: .4rem; border: 1px solid #328cc1;
+    border-radius: 4px; background: #fff; color: #328cc1; cursor: pointer; }
+</style>
+{{ end }}
+
+{{/* Styles for the signup box that layouts/_default/single.html adds to the end of every post. */}}
+{{ if and .IsPage (or (eq .Section "post") (eq .Section "archive")) }}
+<style>
+  .inline-signup { margin: 2rem 0 1rem; padding: 1.25rem 1.5rem; border: 1px solid #d6e6f0;
+    border-left: 4px solid #328cc1; border-radius: 4px; background: #f6fafc; }
+  .inline-signup p { margin: 0 0 .6rem; }
+  .inline-signup form { display: flex; flex-wrap: wrap; gap: .5rem; margin: .4rem 0 0; }
+  .inline-signup input[type="email"] { flex: 1 1 14rem; min-width: 0; padding: .45rem .7rem;
+    border: 1px solid #bbb; border-radius: 4px; font-size: 1rem; }
+  .inline-signup button, .inline-signup .inline-signup-button { padding: .45rem 1.1rem; border: 0;
+    border-radius: 4px; background: #328cc1; color: #fff; font-size: 1rem; cursor: pointer;
+    display: inline-block; text-decoration: none; }
+  .inline-signup .inline-signup-button:hover, .inline-signup button:hover { background: #2a77a5; color: #fff; }
+  .inline-signup small { display: block; margin-top: .5rem; color: #666; }
+</style>
+{{ end }}
