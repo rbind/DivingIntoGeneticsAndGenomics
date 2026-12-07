@@ -80,6 +80,8 @@ Install Termius on your iPhone and create a new host:
 - **Username:** your Mac username
 - **Authentication:** a password or an SSH key
 
+**Use the Tailscale IP first.** When I set this up again on my phone, Termius kept saying "connection could not be established," even though Tailscale showed all three devices and the Mac answered pings. Changing the Address field to the Mac's `100.x.y.z` IP (run `tailscale ip -4` on the Mac) fixed it right away. Once the IP works, you can switch to the machine name if you like. Also leave Mosh off for this host unless you have installed `mosh-server` on the Mac.
+
 Honest confession: I started with my macOS password. It works, and Tailscale keeps the port off the internet. But an SSH key is better, and it means no typing passwords on a phone keyboard.
 
 To use a key, generate one in Termius (in the Keychain section, an ED25519 key is fine). Termius can export the public key to the host for you. Or copy the public key and add it to your Mac by hand:
