@@ -22,6 +22,10 @@
 
     {{ partial "tags.html" . }}
 
+    {{ if or (eq .Section "post") (eq .Section "archive") }}
+    {{ partial "inline_signup.html" . }}
+    {{ end }}
+
     {{ $pool := cond (eq .Section "archive") .Site.RegularPages (where .Site.RegularPages "Section" "!=" "archive") }}
     {{- $related := $pool.Related . | first 5 }}
     {{ with $related }}

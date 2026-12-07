@@ -1,0 +1,24 @@
+{{/* Signup box for the free 15-lesson sampler, shown at the end of every post.
+     Kit form 9897937 is the form behind the sampler landing page below; it has double opt-in on.
+     The source id is "blog-" plus the last part of the post URL, lowercased, with any other
+     character turned into "-". The form mode saves it in Kit's signup_source field; the link
+     mode passes it as utm_content, which Kit records from the landing page URL. */}}
+{{ $kit_form_id := "9897937" }}
+{{ $landing_url := "https://divingintogeneticsandgenomics.kit.com/wtdt_bioinformatics" }}
+{{ $slug := replaceRE "^.*/([^/]+)/?$" "$1" .RelPermalink | lower | replaceRE "[^a-z0-9-]+" "-" }}
+{{ $source := substr (printf "blog-%s" $slug) 0 120 }}
+<aside class="inline-signup" aria-label="Free sampler">
+  <p><strong>Want 15 lessons from my book, free?</strong></p>
+  {{ if .Site.Params.inline_signup_form }}
+  <p><em>What They Don't Teach You in Bioinformatics</em> is a decade of lessons I learned the hard way. Leave your email and I'll send you 15 of them.</p>
+  <form action="https://app.kit.com/forms/{{ $kit_form_id }}/subscriptions" method="post">
+    <input type="hidden" name="fields[signup_source]" value="{{ $source }}">
+    <input type="email" name="email_address" required placeholder="you@lab.edu" aria-label="Email address" autocomplete="email">
+    <button type="submit">Send me the 15 lessons</button>
+  </form>
+  <small>You'll get a confirmation email first. Unsubscribe anytime.</small>
+  {{ else }}
+  <p><em>What They Don't Teach You in Bioinformatics</em> is a decade of lessons I learned the hard way. Grab 15 of them on the sampler page.</p>
+  <a class="inline-signup-button" href="{{ $landing_url }}?utm_source=blog&amp;utm_medium=site&amp;utm_campaign=evergreen&amp;utm_content={{ $source }}">Get the free sampler</a>
+  {{ end }}
+</aside>

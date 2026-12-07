@@ -22,8 +22,9 @@ paginate = 10
 # Enable comments by entering your Disqus shortname
 disqusShortname = "divingintogeneticsandgenomics"
 
-# Enable analytics by entering your Google Analytics tracking ID
-googleAnalytics = "UA-84019592-2"
+# Analytics: GA4 is set with `ga4_id` under [params] below (rendered by
+# layouts/partials/head_custom.html). Do not set the theme's old `googleAnalytics`
+# key: it loads Universal Analytics (analytics.js + autotrack), which Google shut down.
 
 # Default language to use (if you setup multilingual support)
 defaultContentLanguage = "en"
@@ -179,6 +180,18 @@ enableRobotsTXT = true
   #   Anonymize IP in Google Analytics (if enabled)
   privacy_pack = false
 
+  # Google Analytics 4 measurement id, e.g. "G-XXXXXXXXXX" (GA4 > Admin > Data streams).
+  # While it is empty, no analytics code renders at all. Visitors in the EEA, UK and
+  # Switzerland start with consent denied and see a small banner (head_custom.html).
+  ga4_id = ""
+
+  # Signup box at the end of every post (layouts/partials/inline_signup.html).
+  #   false: a button to the free sampler's Kit landing page, UTM-tagged per post.
+  #   true:  a plain HTML form that posts to the same Kit form (no JavaScript) and sets
+  #          signup_source to blog-<post slug>. Switch on after one test signup on a
+  #          deploy preview shows up in Kit with that signup_source.
+  inline_signup_form = false
+
   # Link custom CSS and JS assets
   #   (relative to /static/css and /static/js respectively)
   custom_css = ["custom.css"]
@@ -255,7 +268,7 @@ enableRobotsTXT = true
   [[params.social]]
     icon = "twitter"
     icon_pack = "fa"
-    link = "https://twitter.com/tangming2005"
+    link = "//twitter.com/tangming2005"  # no "https:": the theme reads the twitter:site handle from "//twitter.com/<handle>"
 
   [[params.social]]
     icon = "linkedin"
