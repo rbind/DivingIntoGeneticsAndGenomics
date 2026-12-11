@@ -214,4 +214,4 @@ ggplot(pca_df2, aes(x= PC1, y = PC2)) +
         theme_bw(base_size = 14)
 ```
 
-PS. If you want to learn more about clustering, heatmap and PCA, my book have full chapters devoted to those topics. Grab a copy to become a data master at [here](https://divingintogeneticsandgenomics.ck.page/products/cell-line-to-command-line)!
+PS. If you want to learn more about clustering, heatmap and PCA, my book have full chapters devoted to those topics. Grab a copy to become a data master at [here](https://learn.chatomics.com/courses/cell-line-to-command-line?utm_source=blog&utm_medium=site&utm_campaign=evergreen&utm_content=random-forest-ps)!
